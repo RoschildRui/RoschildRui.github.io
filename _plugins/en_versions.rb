@@ -1,3 +1,5 @@
+require "cgi"
+
 # Pairs an English version `name_en.md` with `name.md` in the same folder.
 # The English file is not published on its own; templates read it as `page.en`
 # (its front matter plus raw `content`, which templates run through markdownify).
@@ -62,6 +64,14 @@ module EnVersions
     return unless doc.data["layout"] == "none" && doc.output_ext == ".html"
 
     head = doc.output.match?(/<link[^>]+rel=["'][^"']*icon/i) ? "" : icons(doc.site)
+    if doc.data["zh_url"] || (doc.is_a?(Jekyll::Document) && doc.collection.label == "posts")
+      base = doc.site.baseurl
+      head += %(<link rel="stylesheet" href="#{base}/assets/css/feedback.css">\n)
+      head += %(<script defer src="#{base}/assets/js/feedback.js"></script>\n)
+      thread = CGI.escapeHTML(doc.data["zh_url"] || doc.url)
+      feedback = %(<div class="feedback" data-thread="#{thread}"></div>)
+      doc.output = doc.output.sub(%r{</(?:main|body)>}i) { |tag| feedback + tag }
+    end
     if doc.data["en_url"] || doc.data["zh_url"]
       script, body = bar(doc.site, doc)
       head = script + head

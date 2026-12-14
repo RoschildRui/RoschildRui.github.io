@@ -26,6 +26,10 @@
   </script>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <script defer src="{{ '/assets/js/main.js' | relative_url }}"></script>
+  {% if page.layout == 'post' or page.url == '/' or page.url == '/thoughts/' %}
+  <link rel="stylesheet" href="{{ '/assets/css/feedback.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/feedback.js' | relative_url }}"></script>
+  {% endif %}
   {% feed_meta %}
   {% if page.math %}
   <script>

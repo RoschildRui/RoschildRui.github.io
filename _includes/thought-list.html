@@ -8,6 +8,7 @@
     <div class="prose">{{ thought.content }}</div>
     {% endif %}
     <time datetime="{{ thought.date | date_to_xmlschema }}">{{ thought.date | date: "%Y-%m-%d" }}</time>
+    <div class="feedback" data-thread="{{ thought.url | escape }}"></div>
   </li>
   {% else %}
   <li class="empty"><span class="zh">还没有想法。</span><span class="en">Nothing here yet.</span></li>

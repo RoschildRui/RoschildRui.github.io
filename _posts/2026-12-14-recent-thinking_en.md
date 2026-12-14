@@ -1,5 +1,5 @@
 ---
-title: "Some Recent Thoughts"
+title: "Fast and Slow"
 ---
 
 > GPT-6.3-Astra and the even more capable models that follow will change our world both very quickly and very slowly.

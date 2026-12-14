@@ -50,8 +50,11 @@
     </h3>
     <ol class="tl-items">
       {% for thought in g.items %}
-      {% assign tid = thought.date | date: "t-%Y%m%d-%H%M" %}
+      {% assign tid = thought.url | split: '/' | last | prepend: 't-' %}
+      {% assign old_tid = thought.date | date: "t-%Y%m%d-%H%M" %}
       <li class="tl-item{% if forloop.first and forloop.parentloop.first %} is-latest{% endif %}" id="{{ tid }}">
+        {% unless old_tid == previous_tid %}<span id="{{ old_tid }}" aria-hidden="true"></span>{% endunless %}
+        {% assign previous_tid = old_tid %}
         <a class="tl-date" href="#{{ tid }}">
           <time datetime="{{ thought.date | date_to_xmlschema }}">
             <span class="tl-day">{{ thought.date | date: "%-d" }}</span>
@@ -68,6 +71,7 @@
           {% else %}
           <div class="prose">{{ thought.content }}</div>
           {% endif %}
+          <div class="feedback" data-thread="{{ thought.url | escape }}"></div>
         </div>
       </li>
       {% endfor %}
