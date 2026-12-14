@@ -1,10 +1,21 @@
+---
+layout: null
+---
 (() => {
   const hosts = [...document.querySelectorAll('.feedback[data-thread]')];
   if (!hosts.length) return;
   const url = 'https://ruipersonalweb.roschildrui.com/v1';
   const root = document.documentElement;
   const t = (zh, en) => root.lang.startsWith('zh') ? zh : en;
-  const emojis = '👍 ❤️ 😄 🎉 🚀 👀 👏 🔥 💡 🤔 😂 🙌 🥹 😮 🤝 💯 🌹 🫡'.split(' ');
+  const groups = {{ site.data.reactions | jsonify }};
+  const entries = groups.flatMap(group => group[2]);
+  const symbol = entry => entry.split(' ')[0];
+  const emojis = new Set(entries.map(symbol));
+  let recent = [];
+  try {
+    recent = JSON.parse(localStorage.getItem('feedback.recent') || '[]')
+      .filter(emoji => emojis.has(emoji)).slice(0, 6);
+  } catch {}
 
   // Keep the random guest key in this browser. Only send it to the feedback API.
   const newKey = () => Array.from(crypto.getRandomValues(new Uint8Array(32)),
@@ -67,6 +78,68 @@
     if (e.key === 'Escape') closePicker(true);
   });
 
+  function openPicker(row, trigger, mine, toggle) {
+    const alreadyOpen = activePicker?.trigger === trigger;
+    closePicker();
+    if (alreadyOpen) return;
+    const box = el('div', 'fb-picker');
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', trigger.title);
+    const search = el('input');
+    search.type = 'search';
+    search.placeholder = t('搜索表情', 'Search emoji');
+    search.setAttribute('aria-label', search.placeholder);
+    const categories = el('div', 'fb-categories');
+    const choices = el('div', 'fb-choices');
+    let selected = 0;
+    function grid(title, items) {
+      const heading = el('div', 'fb-label', title);
+      const cells = el('div', 'fb-grid');
+      for (const entry of items) {
+        const emoji = symbol(entry);
+        const choice = button(emoji, () => toggle(emoji));
+        choice.title = entry.slice(emoji.length + 1);
+        choice.setAttribute('aria-pressed', mine(emoji));
+        cells.append(choice);
+      }
+      choices.append(heading, cells);
+    }
+    function draw() {
+      choices.replaceChildren();
+      const q = search.value.trim().toLowerCase();
+      [...categories.children].forEach((b, i) => b.setAttribute('aria-pressed', !q && i === selected));
+      if (q) {
+        const matches = entries.filter(s => s.toLowerCase().includes(q));
+        grid(matches.length ? t('搜索结果', 'Results') : t('没找到表情', 'No matches'), matches);
+      } else {
+        if (selected === 0 && recent.length) {
+          grid(t('最近使用', 'Recently used'), recent.map(e => entries.find(s => symbol(s) === e)));
+        }
+        const [zh, en, items] = groups[selected];
+        grid(t(zh, en), items);
+      }
+      choices.scrollTop = 0;
+    }
+    groups.forEach(([zh, en, items], i) => {
+      const tab = button(symbol(items[0]), () => {
+        selected = i;
+        search.value = '';
+        draw();
+      });
+      tab.title = t(zh, en);
+      tab.setAttribute('aria-label', tab.title);
+      categories.append(tab);
+    });
+    search.oninput = draw;
+    box.append(search, categories, choices);
+    draw();
+    trigger.setAttribute('aria-expanded', 'true');
+    row.after(box);
+    activePicker = { box, trigger };
+    if (matchMedia('(pointer: fine)').matches) search.focus({preventScroll:true});
+    box.scrollIntoView({block:'nearest', behavior:'instant'});
+  }
+
   function createThread(host, summary) {
     const thread = host.dataset.thread;
     const bar = el('div', 'fb-bar');
@@ -122,7 +195,12 @@
       const toggle = emoji => {
         closePicker(true);
         run(async () => {
-          item.reactions = await request('react', { thread, id: item.id || 0, emoji, on: !mine(emoji) });
+          const on = !mine(emoji);
+          item.reactions = await request('react', { thread, id: item.id || 0, emoji, on });
+          if (on) {
+            recent = [emoji, ...recent.filter(e => e !== emoji)].slice(0, 6);
+            try { localStorage.setItem('feedback.recent', JSON.stringify(recent)); } catch {}
+          }
           const focus = row.contains(document.activeElement);
           drawBar(row, item);
           if (focus) (row.querySelector('[data-emoji="' + emoji + '"]') || row.querySelector('.fb-add')).focus({preventScroll:true});
@@ -137,30 +215,14 @@
       row.append(like);
       for (const reaction of reactions) {
         const { emoji, count } = reaction;
-        if (emoji === '👍' || !emojis.includes(emoji)) continue;
+        if (emoji === '👍' || !emojis.has(emoji)) continue;
         const chip = button('', () => toggle(emoji));
         chip.dataset.emoji = emoji;
         chip.append(el('span', 'fb-emoji', emoji), String(count));
         chip.setAttribute('aria-pressed', mine(emoji));
         row.append(chip);
       }
-      const add = button('', () => {
-        const open = activePicker?.trigger === add;
-        closePicker();
-        if (open) return;
-        const box = el('div', 'fb-picker');
-        box.setAttribute('role', 'group');
-        box.setAttribute('aria-label', add.title);
-        for (const emoji of emojis) {
-          const choice = button(emoji, () => toggle(emoji));
-          choice.setAttribute('aria-pressed', mine(emoji));
-          box.append(choice);
-        }
-        add.setAttribute('aria-expanded', 'true');
-        row.after(box);
-        activePicker = { box, trigger:add };
-        box.firstChild.focus({preventScroll:true});
-      }, 'add');
+      const add = button('', () => openPicker(row, add, mine, toggle), 'add');
       add.title = t('添加表情', 'Add reaction');
       add.setAttribute('aria-label', add.title);
       add.setAttribute('aria-expanded', 'false');

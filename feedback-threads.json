@@ -1,0 +1,6 @@
+---
+layout: null
+---
+{% assign posts = site.posts | map: "url" -%}
+{% assign thoughts = site.thoughts | map: "url" -%}
+{{ posts | concat: thoughts | jsonify }}

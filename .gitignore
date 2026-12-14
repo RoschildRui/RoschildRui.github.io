@@ -6,3 +6,5 @@ Gemfile.lock
 .DS_Store
 .vscode
 *.log
+/_worker/
+/.wrangler/

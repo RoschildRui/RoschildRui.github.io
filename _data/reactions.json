@@ -1,0 +1,46 @@
+[
+  ["常用", "Popular", [
+    "👍 赞 同意 like yes thumbs up", "❤️ 爱 红心 love heart", "😄 开心 笑 smile", "🎉 庆祝 礼花 party celebrate", "🚀 火箭 起飞 rocket launch", "👀 围观 看 eyes",
+    "👏 鼓掌 厉害 clap", "🔥 火 爆 hot fire", "💡 灵感 想法 idea light", "🤔 思考 疑问 think", "😂 笑哭 lol laugh", "🙌 举手 万岁 celebrate hands",
+    "🥹 感动 泪 tear", "😮 惊讶 哇 wow", "🤝 握手 合作 handshake", "💯 满分 一百 100 perfect", "🌹 玫瑰 花 rose", "🫡 敬礼 致敬 salute"
+  ]],
+  ["心情", "Faces", [
+    "😀 笑脸 grin", "😁 大笑 开心 beam", "😆 笑眯眯 laugh", "🤣 笑倒 rofl", "😊 微笑 害羞 blush", "😅 汗 sweat",
+    "🙂 微笑 smile", "🙃 倒脸 upside down", "😉 眨眼 wink", "😌 满足 relieved", "😍 爱心 喜欢 heart eyes", "🥰 喜爱 love hearts",
+    "😘 飞吻 kiss", "😋 美味 yum", "😎 墨镜 酷 cool", "🤓 眼镜 学霸 nerd", "🥸 伪装 disguise", "🤩 崇拜 星星 star",
+    "😏 坏笑 smirk", "😜 吐舌 wink", "🤪 调皮 crazy", "🤭 偷笑 giggle", "🫢 捂嘴 surprise", "🫣 偷看 peek",
+    "🧐 研究 单片眼镜 monocle", "🤨 怀疑 raised eyebrow", "🤯 震撼 炸裂 mind blown", "😳 脸红 flushed", "🥳 派对 生日 party", "🫠 融化 melt",
+    "😐 无语 neutral", "😑 沉默 expressionless", "😶 无言 silent", "😬 尴尬 grimace", "🙄 白眼 roll eyes", "😴 睡觉 sleep",
+    "🥺 拜托 可怜 please", "😢 哭 sad", "😭 大哭 cry", "😱 尖叫 scream", "😵 晕 dizzy", "🥲 苦笑 smile tear",
+    "😩 疲惫 tired", "😤 加油 哼 huff", "😡 生气 angry", "🥶 冷 cold", "🥵 热 hot", "🤗 拥抱 hug"
+  ]],
+  ["手势", "Gestures", [
+    "👋 挥手 你好 wave hello", "✋ 举手 停 stop", "🖐️ 手掌 hand", "👌 好的 ok", "🤌 捏手 pinch", "✌️ 胜利 peace victory",
+    "🤞 祈愿 好运 fingers crossed", "🤟 爱你 love", "🤘 摇滚 rock", "🤙 电话 call", "👈 左 left", "👉 右 right",
+    "👆 上 up", "👇 下 down", "☝️ 第一 one", "👎 踩 反对 dislike thumbs down", "👊 碰拳 fist", "✊ 加油 fist",
+    "💪 强 肌肉 力量 strong muscle", "🫶 比心 heart hands", "🙏 谢谢 祈祷 thanks pray", "✍️ 记录 写作 write", "🤲 手心 palms", "🫂 拥抱 hug"
+  ]],
+  ["心与符号", "Hearts & symbols", [
+    "🧡 橙心 orange heart", "💛 黄心 yellow heart", "💚 绿心 green heart", "💙 蓝心 blue heart", "💜 紫心 purple heart", "🖤 黑心 black heart",
+    "🤍 白心 white heart", "🤎 棕心 brown heart", "💔 心碎 broken heart", "💕 爱心 double hearts", "💖 闪亮爱心 sparkle heart", "💘 心动 cupid",
+    "✨ 闪亮 sparkles", "⭐ 星星 star", "🌟 闪耀 star", "💫 眩晕 dizzy", "⚡ 闪电 lightning", "💥 爆炸 boom",
+    "✅ 正确 通过 check yes", "❌ 错误 叉 no cross", "❓ 疑问 question", "❗ 感叹 exclamation", "⚠️ 注意 警告 warning", "♻️ 循环 recycle",
+    "💤 睡觉 zzz", "💬 讨论 评论 chat", "📌 标记 置顶 pin", "➕ 加 plus", "➖ 减 minus", "♾️ 无限 infinity"
+  ]],
+  ["自然", "Nature", [
+    "🐶 小狗 dog", "🐱 小猫 cat", "🐭 老鼠 mouse", "🐹 仓鼠 hamster", "🐰 兔子 rabbit", "🦊 狐狸 fox",
+    "🐻 熊 bear", "🐼 熊猫 panda", "🐨 考拉 koala", "🐯 老虎 tiger", "🦁 狮子 lion", "🐮 牛 bull cow",
+    "🐷 猪 pig", "🐸 青蛙 frog", "🐵 猴子 monkey", "🙈 捂眼 see no evil", "🐧 企鹅 penguin", "🐥 小鸡 chick",
+    "🦆 鸭子 duck", "🦉 猫头鹰 owl", "🦄 独角兽 unicorn", "🐳 鲸鱼 whale", "🐝 蜜蜂 bee", "🦋 蝴蝶 butterfly",
+    "🌱 发芽 seedling", "🌻 向日葵 sunflower", "🌸 樱花 blossom", "🍀 幸运 clover luck", "🌈 彩虹 rainbow", "🌙 月亮 moon",
+    "☀️ 太阳 sun", "🌊 浪花 wave", "🌍 地球 earth", "❄️ 雪 snow", "☁️ 云 cloud", "🍁 枫叶 maple"
+  ]],
+  ["生活与研究", "Life & work", [
+    "☕ 咖啡 coffee", "🍵 茶 tea", "🧋 奶茶 boba", "🍻 干杯 啤酒 beer", "🥂 碰杯 cheers", "🍿 爆米花 popcorn",
+    "🍉 吃瓜 西瓜 melon", "🍎 苹果 apple", "🍕 披萨 pizza", "🍔 汉堡 burger", "🍜 面条 noodles", "🎂 蛋糕 生日 cake",
+    "🧠 大脑 智力 brain", "🤖 机器人 ai robot", "💻 电脑 编程 laptop code", "🐛 虫 bug", "🧪 实验 test", "🔬 研究 research",
+    "📈 上涨 股票 chart up", "📉 下跌 股票 chart down", "📊 数据 量化 data", "💰 钱 money", "💎 钻石 diamond", "🏆 奖杯 冠军 比赛 trophy",
+    "🥇 金牌 gold", "🥈 银牌 silver", "🥉 铜牌 bronze", "🎯 目标 target", "🧩 拼图 puzzle", "🔍 搜索 search",
+    "📚 读书 books", "📝 笔记 notes", "🔑 钥匙 key", "⏳ 时间 沙漏 time", "🎁 礼物 gift", "🎵 音乐 music"
+  ]]
+]

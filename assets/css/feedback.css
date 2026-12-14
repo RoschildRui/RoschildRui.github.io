@@ -44,17 +44,20 @@ main > .feedback { border-top: 1px solid var(--edge); margin-top: 40px; padding-
 .fb-bar .fb-add { padding: 4px 7px; }
 .fb-bar .fb-emoji { font-size: 16px; line-height: 1; }
 .fb-picker {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  width: min(100%, 260px);
-  padding: 6px;
+  width: min(100%, 310px);
+  padding: 9px;
   margin-top: 8px;
   border: 1px solid var(--edge);
   border-radius: 12px;
   background: var(--bg);
   box-shadow: 0 4px 14px #0000000a;
 }
+.fb-categories, .fb-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.fb-categories { margin-top: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--edge); }
+.fb-choices { max-height: min(44vh, 234px); overflow-y: auto; overscroll-behavior: contain; }
+.fb-label { padding: 8px 4px 4px; font-size: 12px; color: var(--muted); }
 .fb-picker button { padding: 0; min-height: 36px; font-size: 19px; border-color: transparent; }
+.fb-picker button:focus-visible { outline-offset: -2px; }
 .fb-panel { margin-top: 14px; }
 .feedback textarea, .feedback input { min-width: 0; width: 100%; padding: 8px 10px; }
 .feedback textarea { display: block; resize: vertical; min-height: 72px; }
