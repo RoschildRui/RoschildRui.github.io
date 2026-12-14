@@ -47,7 +47,7 @@ layout: null
     clear();
     map.replaceChildren();
     list.replaceChildren();
-    if (!data.regions.length) list.textContent = zh() ? '近 30 天暂无访问' : 'No visits in the last 30 days';
+    if (!data.regions.length) list.textContent = zh() ? '暂无访问' : 'No visits yet';
     for (const {code,n} of data.regions) {
       const label = document.createElement('button');
       label.type = 'button';
