@@ -2,6 +2,18 @@
 title: "Some Recent Thoughts"
 ---
 
+> GPT-6.3-Astra and the even more capable models that follow will change our world both very quickly and very slowly.
+>
+> So quickly that we may look back on a perfectly ordinary day and realize it marked the end of an era.
+>
+> So slowly that while we wait for an era to end, a part of our youth slips by unnoticed.
+>
+> I think we need to be ready. If there’s no work left that needs a human to do it, what gives our lives meaning?
+>
+> Still, two things at the heart of what makes us human must remain unchanged.
+>
+> Our **ideals**. Our **conscience**.
+
 A few days ago, I recommended some competitions and projects to a friend for him to play around with. After a few days, we got to talking about a question. **Do a lot of competitions these days still need people?**
 
 For many of the hard problems that used to take us months to solve, AI can now come up with very clever, very beautiful solutions in very little time.
