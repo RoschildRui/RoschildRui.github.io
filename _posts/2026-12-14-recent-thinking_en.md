@@ -20,7 +20,7 @@ For many of the hard problems that used to take us months to solve, AI can now c
 
 ---
 
-I’ve spent the second half of this year at gim doing quant combo research with a friend who’s always entering competitions and with Qibo.
+I’ve spent the second half of this year at gim doing quant combo research with Dr. Qi Liu and a friend who’s always entering competitions.
 
 What we’ve found is that these days, once we’ve decided how to evaluate the combo and how to keep the AI from gaming the evaluation, it can come up with a very robust combo very quickly. Take the CSI 1000 index enhancement combo in Figure 1, for example.
 
@@ -107,6 +107,8 @@ So the way I see it,
 > Big results = the connections that matter<br>
 > = a chance to work together + reliability + character<br>
 > = ideals + conscience
+
+![A red apple labeled “大结果” (“big results”), a pun on the Chinese word for fruit](/img/in-post/2026-12-14-recent-thinking/figure5.png){: width="144" height="140" style="display: block; margin: 0 auto;"}
 
 In other words, I think success has very little to do with how smart a person is. What matters is whether they have **ideals**, whether they have a strong sense of initiative, whether they feel that time is of the essence, and whether they’re determined to solve the problem.
 
