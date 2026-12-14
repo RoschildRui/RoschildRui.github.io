@@ -68,8 +68,11 @@ module EnVersions
       base = doc.site.baseurl
       head += %(<link rel="stylesheet" href="#{base}/assets/css/feedback.css">\n)
       head += %(<script defer src="#{base}/assets/js/feedback.js"></script>\n)
+      head += %(<script defer src="#{base}/assets/js/visits.js" data-standalone></script>\n)
       thread = CGI.escapeHTML(doc.data["zh_url"] || doc.url)
       feedback = %(<div class="feedback" data-thread="#{thread}"></div>)
+      notice = doc.data["zh_url"] ? "Visitor map · Approximate regions only, no raw IP stored" : "访客地图 · 仅统计大致地区，不保存原始 IP"
+      feedback += %(<small><a href="#{base}/#visitors">#{notice}</a></small>)
       doc.output = doc.output.sub(%r{</(?:main|body)>}i) { |tag| feedback + tag }
     end
     if doc.data["en_url"] || doc.data["zh_url"]

@@ -1,0 +1,24 @@
+<aside id="visitors" aria-labelledby="visitor-title">
+  <div class="visit-head">
+    <div id="visitor-title">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/>
+      </svg>
+      <span class="zh">访客足迹</span><span class="en">Visitor map</span>
+    </div>
+    <div class="visit-totals">
+      <span><b id="visit-views">—</b> <span class="zh">累计浏览</span><span class="en">all-time views</span></span>
+      <span><b id="visit-ips">—</b> <span class="zh">近 30 天独立 IP</span><span class="en">unique IPs · 30 days</span></span>
+    </div>
+  </div>
+  <div class="visit-world">
+    <div class="visit-points"></div>
+    <span class="visit-tooltip" hidden></span>
+  </div>
+  <div class="visit-regions"></div>
+  <details class="visit-note">
+    <summary><span class="zh">统计说明</span><span class="en">How visits are counted</span></summary>
+    <span class="zh">每次打开或刷新页面计一次浏览。近 30 天内，同一 IP 只计一次，按 Cloudflare 估算的最近一次访问所在国家或地区归类。圆点代表地区，不代表访客的实际位置。本站用带密钥的摘要去重，最后访问 30 天后自动清除，不保存完整 IP。开启“请勿跟踪”或全球隐私控制后，访问不计入统计。</span>
+    <span class="en">Each page load counts as one view. Each IP counts once over 30 days, grouped by the latest country or region estimated by Cloudflare. Dots mark regions, not individual locations. The site stores a keyed digest instead of the IP and removes it 30 days after the last visit. Do Not Track and Global Privacy Control are respected.</span>
+  </details>
+</aside>

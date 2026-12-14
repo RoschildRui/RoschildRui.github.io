@@ -26,6 +26,9 @@
   </script>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <script defer src="{{ '/assets/js/main.js' | relative_url }}"></script>
+  {% unless page.url == '/404.html' %}
+  <script defer src="{{ '/assets/js/visits.js' | relative_url }}"></script>
+  {% endunless %}
   {% if page.layout == 'post' or page.url == '/' or page.url == '/thoughts/' %}
   <link rel="stylesheet" href="{{ '/assets/css/feedback.css' | relative_url }}">
   <script defer src="{{ '/assets/js/feedback.js' | relative_url }}"></script>
@@ -64,6 +67,9 @@
     {{ content }}
   </main>
 
+  {% unless page.url == '/404.html' %}
+  {% include visitors.html %}
+  {% endunless %}
   <footer class="site-footer">
     <span>© {{ site.time | date: "%Y" }} {{ site.author }}</span>
     <span>
