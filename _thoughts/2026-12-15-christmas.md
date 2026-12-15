@@ -9,7 +9,7 @@ en: |
 
   ![A silver-haired girl resting beside a little frog in a Santa hat on a snowy Christmas night](/img/in-post/2026-12-15-christmas.webp)
 ---
-GPT 给我的 2026 年寄语
+gpt 2026寄语
 
 **少年有凌云之志，亦当有看云之闲。**
 
